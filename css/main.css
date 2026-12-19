@@ -1405,7 +1405,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #ed4766;
+    background: #acff90;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -2977,4 +2977,95 @@ header.header {
   .pagination {
     margin-bottom: 10px;
   }
+}
+/* ===============================================================
+   自定义样式：正文阅读体验优化
+   ---------------------------------------------------------------
+   通过 _config.next.yml 的 custom_file_path.style 引入。
+   1. 正文字体栈补充 Windows / macOS 常见中文字体
+   2. 放大字号、行高与字距，段落之间留白
+   3. 列表（语录条目）之间留出呼吸感，序号弱化不抢正文
+   4. 小标题、引用块适当留白
+   =============================================================== */
+/* ---------- 正文基础 ---------- */
+.post-body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Source Han Sans SC', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+  font-size: 16px;
+  line-height: 2.05;
+  letter-spacing: 0.03em;
+  word-break: break-word;
+}
+@media (min-width: 1200px) {
+  .post-body {
+    font-size: 17px;
+  }
+}
+/* ---------- 段落 ---------- */
+.post-body p {
+  margin: 0 0 1.1em;
+}
+/* ---------- 列表：语录条目 ---------- */
+.post-body ol,
+.post-body ul {
+  margin: 0.8em 0 1.3em;
+  padding-left: 1.9em;
+}
+.post-body li {
+  margin-bottom: 0.7em;
+  padding-left: 0.3em;
+  line-height: 1.95;
+}
+.post-body li:last-child {
+  margin-bottom: 0;
+}
+.post-body li > p {
+  margin: 0;
+}
+/* 有序序号：浅色、等宽数字，不抢正文 */
+.post-body ol > li::marker {
+  color: #999;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.post-body ul > li::marker {
+  color: #aaa;
+}
+/* 嵌套列表（导读的系列目录）收紧一点，保持层级 */
+.post-body li > ul,
+.post-body li > ol {
+  margin: 0.45em 0 0.2em;
+}
+.post-body li > ul > li,
+.post-body li > ol > li {
+  margin-bottom: 0.3em;
+  line-height: 1.85;
+}
+/* ---------- 小标题 ---------- */
+.post-body h2 {
+  margin: 2.2em 0 0.9em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid rgba(128,128,128,0.2);
+  font-size: 1.3em;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+.post-body h2:first-child {
+  margin-top: 1em;
+}
+.post-body h3 {
+  margin: 1.8em 0 0.8em;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+/* ---------- 引用块（转载说明 / 系列目录） ---------- */
+.post-body blockquote {
+  margin: 1.1em 0;
+  padding: 0.7em 1.1em;
+  border-left-width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: rgba(128,128,128,0.07);
+  line-height: 1.9;
+}
+.post-body blockquote p {
+  margin: 0.3em 0;
 }
