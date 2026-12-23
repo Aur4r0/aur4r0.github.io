@@ -1405,7 +1405,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #ffa7ff;
+    background: #9afa66;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -3056,6 +3056,52 @@ header.header {
   margin: 1.8em 0 0.8em;
   line-height: 1.5;
   letter-spacing: 0.04em;
+}
+/* ---------- 图片组：多张竖屏截图并排显示 ---------- */
+/* 主题全局把 img 设成了 display:block，这里在图片组内改回并排 */
+.post-body .img-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 1.4em 0 0.6em;
+}
+.post-body .img-row img {
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+.post-body .img-caption {
+  margin: 0 0 1.9em;
+  text-align: center;
+  color: #8a8a8a;
+  font-size: 0.86em;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 767px) {
+  .post-body .img-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .post-body .img-row img {
+    width: calc(50% - 4px);
+    max-width: 230px;
+  }
+  .post-body .img-row img:only-child {
+    width: auto;
+    max-width: 100%;
+  }
+  .post-body .img-caption {
+    margin-bottom: 1.5em;
+  }
 }
 /* ---------- 引用块（转载说明 / 系列目录） ---------- */
 .post-body blockquote {

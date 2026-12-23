@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 7.3.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"aur4r0.github.io","root":"/","images":"/images","scheme":"Pisces","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":false,"codeblock":{"theme":{"light":"stackoverflow-light","dark":"tomorrow-night-bright"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":true,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeIn","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="一加 Ace 2V（PHP110）从 ColorOS 16 降级到 ColorOS 15、解锁 Bootloader、再用 Magisk 修补 boot.img 拿到 Root 的完整复盘：真实命令、踩坑排查与 10 张过程截图。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一加 Ace 2V：ColorOS 16 降级、解锁、Magisk Root 复盘">
+<meta property="og:url" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/index.html">
+<meta property="og:site_name" content="Aur4r0&#39;s Blog">
+<meta property="og:description" content="一加 Ace 2V（PHP110）从 ColorOS 16 降级到 ColorOS 15、解锁 Bootloader、再用 Magisk 修补 boot.img 拿到 Root 的完整复盘：真实命令、踩坑排查与 10 张过程截图。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/05-%E5%85%B3%E4%BA%8E%E6%9C%AC%E6%9C%BA-ColorOS15.png">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/06-%E5%85%B3%E4%BA%8E%E6%9C%AC%E6%9C%BA-%E5%9E%8B%E5%8F%B7PHP110.png">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/07-%E7%89%88%E6%9C%AC%E4%BF%A1%E6%81%AF-1301.png">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/08-Magisk%E4%B8%BB%E9%A1%B5-%E5%B7%B2%E5%AE%89%E8%A3%85.png">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/10-%E8%B6%85%E7%BA%A7%E7%94%A8%E6%88%B7-Shell%E5%B7%B2%E5%BC%80%E5%90%AF.png">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/03-%E5%8A%A9%E6%89%8B%E9%87%8D%E8%A3%85%E6%97%B6%E7%9A%84%E6%BB%91%E5%9D%97%E9%AA%8C%E8%AF%81%E7%A0%81.png">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/04-%E6%BB%91%E5%9D%97%E9%AA%8C%E8%AF%81%E6%9D%A1.png">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/01-%E7%94%A8%E6%88%B7%E6%88%AA%E5%9B%BE-%E5%8A%A9%E6%89%8B%E5%88%97%E5%87%BA%E9%99%8D%E7%BA%A7%E5%8C%85.png">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/02-%E7%94%A8%E6%88%B7%E7%85%A7%E7%89%87-%E8%A7%A3%E9%94%81%E7%A1%AE%E8%AE%A4%E9%A1%B5-%E5%8E%9F%E5%9B%BE.jpg">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/09-%E6%8E%88%E4%BA%88%E8%B6%85%E7%BA%A7%E7%94%A8%E6%88%B7-%E5%8B%BE%E9%80%89%E5%89%8D.png">
+<meta property="og:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/10-%E8%B6%85%E7%BA%A7%E7%94%A8%E6%88%B7-Shell%E5%B7%B2%E5%BC%80%E5%90%AF.png">
+<meta property="article:published_time" content="2026-12-23T16:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-23T16:41:04.534Z">
+<meta property="article:author" content="Aur4r0">
+<meta property="article:tag" content="一加Ace2V">
+<meta property="article:tag" content="ColorOS">
+<meta property="article:tag" content="Android">
+<meta property="article:tag" content="Root">
+<meta property="article:tag" content="Magisk">
+<meta property="article:tag" content="原创">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/images/05-%E5%85%B3%E4%BA%8E%E6%9C%AC%E6%9C%BA-ColorOS15.png">
+
+
+<link rel="canonical" href="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/","path":"2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/","title":"一加 Ace 2V：ColorOS 16 降级、解锁、Magisk Root 复盘"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>一加 Ace 2V：ColorOS 16 降级、解锁、Magisk Root 复盘 | Aur4r0's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/atom.xml" title="Aur4r0's Blog" type="application/atom+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">Aur4r0's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+      <p class="site-subtitle" itemprop="description">禅</p>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-layer-group fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E4%B9%88%E8%AF%BB"><span class="nav-number">1.</span> <span class="nav-text">怎么读</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E6%9C%80%E7%BB%88%E7%8A%B6%E6%80%81"><span class="nav-number">2.</span> <span class="nav-text">1. 最终状态</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%AF%B9%E8%AF%9D%E6%97%B6%E9%97%B4%E7%BA%BF"><span class="nav-number">3.</span> <span class="nav-text">2. 对话时间线</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-%E8%B5%B7%E7%82%B9"><span class="nav-number">3.1.</span> <span class="nav-text">2.1 起点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-%E5%8A%A9%E6%89%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%88%E6%9F%A5%E4%B8%8D%E5%88%B0%E5%8C%85"><span class="nav-number">3.2.</span> <span class="nav-text">2.2 助手为什么先查不到包</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-3-%E9%87%8D%E8%BF%9E%E4%B9%8B%E5%90%8E%EF%BC%8C%E5%88%97%E8%A1%A8%E5%87%BA%E7%8E%B0%E4%BA%86"><span class="nav-number">3.3.</span> <span class="nav-text">2.3 重连之后，列表出现了</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-4-%E5%AE%89%E8%A3%85%E6%8C%89%E9%92%AE%E5%9C%A8%E6%89%8B%E6%9C%BA%E4%B8%8A"><span class="nav-number">3.4.</span> <span class="nav-text">2.4 安装按钮在手机上</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-5-%E8%A7%A3%E9%94%81%E7%A1%AE%E8%AE%A4%E9%A1%B5"><span class="nav-number">3.5.</span> <span class="nav-text">2.5 解锁确认页</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-6-Root-%E6%97%B6%E5%85%88%E7%9C%8B%E9%94%99%E4%BA%86%E5%88%86%E5%8C%BA"><span class="nav-number">3.6.</span> <span class="nav-text">2.6 Root 时先看错了分区</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E9%87%8D%E5%81%9A%E5%89%8D%E5%87%86%E5%A4%87"><span class="nav-number">4.</span> <span class="nav-text">3. 重做前准备</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E5%AE%98%E6%96%B9%E9%99%8D%E7%BA%A7%E5%88%B0-ColorOS-15"><span class="nav-number">5.</span> <span class="nav-text">4. 官方降级到 ColorOS 15</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#4-1-%E5%AE%89%E8%A3%85-ColorOS-%E5%8A%A9%E6%89%8B-1-4-42"><span class="nav-number">5.1.</span> <span class="nav-text">4.1 安装 ColorOS 助手 1.4.42</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-2-%E4%B8%8B%E8%BD%BD%E5%B9%B6%E6%A0%A1%E9%AA%8C%E5%AE%98%E6%96%B9%E5%8C%85"><span class="nav-number">5.2.</span> <span class="nav-text">4.2 下载并校验官方包</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-3-%E8%BF%9E%E6%8E%A5%E5%8A%A9%E6%89%8B"><span class="nav-number">5.3.</span> <span class="nav-text">4.3 连接助手</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-4-%E6%9F%A5%E8%AF%A2%E5%8F%AF%E9%99%8D%E7%BA%A7%E7%89%88%E6%9C%AC"><span class="nav-number">5.4.</span> <span class="nav-text">4.4 查询可降级版本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-5-%E6%8E%A8%E9%80%81%E5%B9%B6%E5%9C%A8%E6%89%8B%E6%9C%BA%E4%B8%8A%E5%AE%89%E8%A3%85"><span class="nav-number">5.5.</span> <span class="nav-text">4.5 推送并在手机上安装</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-6-%E9%99%8D%E7%BA%A7%E5%90%8E%E6%A0%B8%E5%AF%B9"><span class="nav-number">5.6.</span> <span class="nav-text">4.6 降级后核对</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E8%BF%9B%E5%85%A5-Fastboot%EF%BC%8C%E5%B9%B6%E8%A3%85%E5%A5%BD%E9%A9%B1%E5%8A%A8"><span class="nav-number">6.</span> <span class="nav-text">5. 进入 Fastboot，并装好驱动</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E5%AE%98%E6%96%B9%E8%A7%A3%E9%94%81-Bootloader"><span class="nav-number">7.</span> <span class="nav-text">6. 官方解锁 Bootloader</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#7-Root%EF%BC%9A%E7%94%A8-Magisk-%E4%BF%AE%E8%A1%A5%E5%B9%B6%E5%88%B7%E5%85%A5-boot"><span class="nav-number">8.</span> <span class="nav-text">7. Root：用 Magisk 修补并刷入 boot</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#7-1-%E5%85%88%E7%A1%AE%E8%AE%A4%E4%BF%AE%E8%A1%A5%E5%AF%B9%E8%B1%A1"><span class="nav-number">8.1.</span> <span class="nav-text">7.1 先确认修补对象</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-2-%E5%AE%89%E8%A3%85-Magisk-31-1"><span class="nav-number">8.2.</span> <span class="nav-text">7.2 安装 Magisk 31.1</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-3-%E4%BB%8E%E5%AE%98%E6%96%B9%E5%8C%85%E5%8F%96%E5%87%BA-boot-img"><span class="nav-number">8.3.</span> <span class="nav-text">7.3 从官方包取出 boot.img</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-4-%E5%9C%A8%E6%89%8B%E6%9C%BA%E4%B8%8A%E4%BF%AE%E8%A1%A5"><span class="nav-number">8.4.</span> <span class="nav-text">7.4 在手机上修补</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-5-%E5%88%B7%E5%85%A5%E5%BD%93%E5%89%8D%E6%A7%BD%E4%BD%8D"><span class="nav-number">8.5.</span> <span class="nav-text">7.5 刷入当前槽位</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-6-%E7%BB%99-Shell-%E6%89%93%E5%BC%80%E8%B6%85%E7%BA%A7%E7%94%A8%E6%88%B7"><span class="nav-number">8.6.</span> <span class="nav-text">7.6 给 Shell 打开超级用户</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#8-%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5"><span class="nav-number">9.</span> <span class="nav-text">8. 故障速查</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#9-%E9%99%84%E5%BD%95"><span class="nav-number">10.</span> <span class="nav-text">9. 附录</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#9-1-%E6%9C%80%E5%90%8E%E4%B8%80%E9%81%8D%E9%AA%8C%E6%94%B6%E5%91%BD%E4%BB%A4"><span class="nav-number">10.1.</span> <span class="nav-text">9.1 最后一遍验收命令</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-2-%E4%BF%9D%E6%8C%81%E7%8E%B0%E7%8A%B6"><span class="nav-number">10.2.</span> <span class="nav-text">9.2 保持现状</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-3-%E6%9C%80%E7%9F%AD%E9%87%8D%E5%81%9A%E9%A1%BA%E5%BA%8F"><span class="nav-number">10.3.</span> <span class="nav-text">9.3 最短重做顺序</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#9-4-%E5%9B%BE%E7%89%87"><span class="nav-number">10.4.</span> <span class="nav-text">9.4 图片</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Aur4r0</p>
+  <div class="site-description" itemprop="description">门前流水自潺潺，急也向前，缓也向前。</div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">11</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">19</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author animated">
+      <span class="links-of-author-item">
+        <a href="https://github.com/Aur4r0" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;Aur4r0" rel="noopener me" target="_blank"><i class="fab fa-github fa-fw"></i>GitHub</a>
+      </span>
+  </div>
+
+        </div>
+      </div>
+        <div class="back-to-top animated" role="button" aria-label="返回顶部">
+          <i class="fa fa-arrow-up"></i>
+          <span>0%</span>
+        </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="Aur4r0">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Aur4r0's Blog">
+      <meta itemprop="description" content="门前流水自潺潺，急也向前，缓也向前。">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="一加 Ace 2V：ColorOS 16 降级、解锁、Magisk Root 复盘 | Aur4r0's Blog">
+      <meta itemprop="description" content="一加 Ace 2V（PHP110）从 ColorOS 16 降级到 ColorOS 15、解锁 Bootloader、再用 Magisk 修补 boot.img 拿到 Root 的完整复盘：真实命令、踩坑排查与 10 张过程截图。">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          一加 Ace 2V：ColorOS 16 降级、解锁、Magisk Root 复盘
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+      
+
+      <time title="创建时间：2026年12月24日 00:30:00 / 修改时间：00:41:04" itemprop="dateCreated datePublished" datetime="2026-12-24T00:30:00+08:00">2026年12月24日</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E7%8E%A9%E6%9C%BA/" itemprop="url" rel="index"><span itemprop="name">玩机</span></a>
+        </span>
+    </span>
+
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-lines"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>4.8k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>17 分钟</span>
+    </span>
+</div>
+
+            <div class="post-description">一加 Ace 2V（PHP110）从 ColorOS 16 降级到 ColorOS 15、解锁 Bootloader、再用 Magisk 修补 boot.img 拿到 Root 的完整复盘：真实命令、踩坑排查与 10 张过程截图。</div>
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><blockquote>
+<p>个人原创实操笔记。机型 PHP110，序列号 <code>CIMFI7W8JJQCMR5L</code>。<br>时间：2026-12-23 晚上至 2026-12-24 凌晨。</p>
+</blockquote>
+<p>降级和解锁都会清空手机数据。下面的命令按当时真实操作写，可以直接复做。</p>
+<hr>
+<h2 id="怎么读"><a href="#怎么读" class="headerlink" title="怎么读"></a>怎么读</h2><table>
+<thead>
+<tr>
+<th>你现在想做什么</th>
+<th>从这里开始</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>先看结果对不对</td>
+<td><a href="#1-%E6%9C%80%E7%BB%88%E7%8A%B6%E6%80%81">1. 最终状态</a></td>
+</tr>
+<tr>
+<td>回忆当时卡在哪</td>
+<td><a href="#2-%E5%AF%B9%E8%AF%9D%E6%97%B6%E9%97%B4%E7%BA%BF">2. 对话时间线</a></td>
+</tr>
+<tr>
+<td>按步骤重做</td>
+<td><a href="#3-%E9%87%8D%E5%81%9A%E5%89%8D%E5%87%86%E5%A4%87">3. 重做前准备</a> 起，一直做到 <a href="#7-Root%EF%BC%9A%E7%94%A8-Magisk-%E4%BF%AE%E8%A1%A5%E5%B9%B6%E5%88%B7%E5%85%A5-boot">7. Root</a></td>
+</tr>
+<tr>
+<td>某一步失败</td>
+<td><a href="#8-%E6%95%85%E9%9A%9C%E9%80%9F%E6%9F%A5">8. 故障速查</a></td>
+</tr>
+<tr>
+<td>找文件和原图</td>
+<td><a href="#9-%E9%99%84%E5%BD%95">9. 附录</a></td>
+</tr>
+</tbody></table>
+<p>整条成功路径只有四段：</p>
+<ol>
+<li>官方 ColorOS 助手，把 <code>PHP110_16.0.5.1000(CN01)</code> 降到 <code>PHP110_15.0.0.1301(CN01)</code>。</li>
+<li>在 ColorOS 15 进入 Fastboot，执行 <code>fastboot flashing unlock</code>。</li>
+<li>从同一份官方包取出 <code>boot.img</code>，用 Magisk 31.1 修补后刷入 <code>boot_a</code>。</li>
+<li>在 Magisk 超级用户页打开 Shell，验证 <code>uid=0(root)</code>。</li>
+</ol>
+<span id="more"></span>
+
+<hr>
+<h2 id="1-最终状态"><a href="#1-最终状态" class="headerlink" title="1. 最终状态"></a>1. 最终状态</h2><p>写这篇时，手机已开机并连上电脑。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>机型</td>
+<td>一加 Ace 2V &#x2F; PHP110 &#x2F; OP5927</td>
+</tr>
+<tr>
+<td>平台</td>
+<td>天玑 9000 &#x2F; MT6983，Fastboot 显示 <code>k6983v1_64</code></td>
+</tr>
+<tr>
+<td>系统</td>
+<td><code>PHP110_15.0.0.1301(CN01)</code></td>
+</tr>
+<tr>
+<td>OTA</td>
+<td><code>PHP110_11.F.29_2290_202510211728</code></td>
+</tr>
+<tr>
+<td>Android &#x2F; 补丁</td>
+<td>15 &#x2F; 2025-10-01</td>
+</tr>
+<tr>
+<td>槽位</td>
+<td><code>_a</code></td>
+</tr>
+<tr>
+<td>锁定</td>
+<td><code>flash.locked=0</code>，<code>verifiedbootstate=orange</code>，<code>vbmeta=unlocked</code></td>
+</tr>
+<tr>
+<td>Magisk</td>
+<td><code>31.1:MAGISK:R</code> &#x2F; <code>31100</code></td>
+</tr>
+<tr>
+<td>Shell</td>
+<td><code>uid=0(root)</code>，<code>context=u:r:magisk:s0</code></td>
+</tr>
+</tbody></table>
+<div class="img-row">
+  <img src="images/05-关于本机-ColorOS15.png" alt="关于本机" width="230" />
+  <img src="images/06-关于本机-型号PHP110.png" alt="型号 PHP110" width="230" />
+  <img src="images/07-版本信息-1301.png" alt="版本信息" width="230" />
+</div>
+<p class="img-caption">关于本机 · 型号 PHP110 · 版本号 15.0.0.1301</p>
+
+<div class="img-row">
+  <img src="images/08-Magisk主页-已安装.png" alt="Magisk 主页" width="230" />
+  <img src="images/10-超级用户-Shell已开启.png" alt="Shell 已授权" width="230" />
+</div>
+<p class="img-caption">Magisk 已安装 31.1，Ramdisk 为「是」 · Shell 超级用户已打开</p>
+
+<p>完整验收结果见文末 <a href="#9-1-%E6%9C%80%E5%90%8E%E4%B8%80%E9%81%8D%E9%AA%8C%E6%94%B6%E5%91%BD%E4%BB%A4">9.1 最后一遍验收命令</a>。</p>
+<hr>
+<h2 id="2-对话时间线"><a href="#2-对话时间线" class="headerlink" title="2. 对话时间线"></a>2. 对话时间线</h2><p>这一节按当时发生的顺序记。重做时以第 3 章之后的教程为准。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>当时发生的事</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>认机</td>
+<td>第一次 ADB 是 <code>unauthorized</code>，允许调试后读到 ColorOS 16</td>
+<td>确认是 Ace 2V &#x2F; PHP110</td>
+</tr>
+<tr>
+<td>想线刷 &#x2F; Root</td>
+<td>BL 锁定；ColorOS 16 进 Fastboot 后电脑认不到设备；深度测试没有这台机器</td>
+<td>当时不能靠自己线刷拿到 Root</td>
+</tr>
+<tr>
+<td>改降级</td>
+<td>安装 ColorOS 助手 1.4.42，下载官方 15.0.0.1301 包</td>
+<td>包已在电脑上，系统还没动</td>
+</tr>
+<tr>
+<td>助手空列表</td>
+<td>页面写「当前版本为 V16.0，未查询到可降级的版本包」</td>
+<td>日志是 <code>device id empty</code>、<code>duid查询guid为空</code></td>
+</tr>
+<tr>
+<td>更新提示</td>
+<td>软件更新出现 <code>C20P01</code>，约 592.53 MB</td>
+<td>只更新了「软件更新」客户端，系统没有升级</td>
+</tr>
+<tr>
+<td>重连助手</td>
+<td>助手以管理员权限运行，重启要过 UAC；手机重装更新助手，出现滑块验证</td>
+<td>22:18 左右列出 <code>ColorOS15.0.0</code> &#x2F; <code>7.90G</code></td>
+</tr>
+<tr>
+<td>推送后找不到按钮</td>
+<td>安装确认在手机「本地安装」页，不在电脑窗口</td>
+<td>点「立即安装」后降级成功</td>
+</tr>
+<tr>
+<td>降级后仍锁定</td>
+<td>系统已是 1301，但 <code>unlocked: no</code></td>
+<td>还不能 Root</td>
+</tr>
+<tr>
+<td>Fastboot 驱动</td>
+<td>第一次 <code>fastboot devices</code> 一直等</td>
+<td>装上 MediaTek <code>VID_0E8D&amp;PID_201C</code> 驱动后识别成功</td>
+</tr>
+<tr>
+<td>解锁</td>
+<td>确认页按音量上键</td>
+<td><code>Start unlock flow</code> &#x2F; <code>OKAY</code>，随后 <code>unlocked: yes</code></td>
+</tr>
+<tr>
+<td>Root</td>
+<td>先误判要刷 <code>init_boot</code>，后来确认应修补 <code>boot.img</code></td>
+<td>刷入 <code>boot_a</code>，Shell 授权后拿到 Root</td>
+</tr>
+</tbody></table>
+<p>贯穿全程的一个现象：每次重启后，电脑经常要拔插一次 USB 才能重新识别。</p>
+<h3 id="2-1-起点"><a href="#2-1-起点" class="headerlink" title="2.1 起点"></a>2.1 起点</h3><p>当时读到的起点：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>降级前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>系统</td>
+<td><code>PHP110_16.0.5.1000(CN01)</code></td>
+</tr>
+<tr>
+<td>OTA</td>
+<td><code>PHP110_11.H.11_3110_202605261308</code></td>
+</tr>
+<tr>
+<td>Android &#x2F; 补丁</td>
+<td>16 &#x2F; 2026-06-01</td>
+</tr>
+<tr>
+<td>槽位</td>
+<td><code>_b</code></td>
+</tr>
+<tr>
+<td>Bootloader</td>
+<td>锁定，<code>flash.locked=1</code>，<code>verifiedbootstate=green</code></td>
+</tr>
+<tr>
+<td>Root</td>
+<td>无，<code>adb shell id</code> 为 <code>uid=2000(shell)</code></td>
+</tr>
+</tbody></table>
+<p>为核对锁状态，当时执行过：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> reboot bootloader</span><br></pre></td></tr></table></figure>
+
+<p><code>16.0.5.1000</code> 进入引导模式后，电脑没有认出 Fastboot，后来只能回到系统。</p>
+<h3 id="2-2-助手为什么先查不到包"><a href="#2-2-助手为什么先查不到包" class="headerlink" title="2.2 助手为什么先查不到包"></a>2.2 助手为什么先查不到包</h3><p>助手日志反复出现：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">no get Downgrade Package Info device id empty:0 SN:1</span><br><span class="line">duid查询guid为空</span><br></pre></td></tr></table></figure>
+
+<p>当时能核对到：</p>
+<ul>
+<li>助手拿到的 <code>deviceId</code> 为空</li>
+<li>GUID 查询失败</li>
+<li><code>persist.sys.factory.sn16</code> 为空，和日志里的 <code>SN:1</code> 对得上</li>
+<li>状态信息页能看到序列号，但助手判断用的工厂 SN 字段是空的</li>
+<li>手机已联网</li>
+</ul>
+<p>后来拨 <code>*#6776#</code>。第一次进页太早，只看到重试提示；等一会儿后出现 64 位 DUID。<br>用 ADB 的拨号 Intent 只能把号码填进拨号框，不会自动拨出。<code>input text</code> 还可能进搜索框。要点拨号键盘。</p>
+<h3 id="2-3-重连之后，列表出现了"><a href="#2-3-重连之后，列表出现了" class="headerlink" title="2.3 重连之后，列表出现了"></a>2.3 重连之后，列表出现了</h3><p>助手是管理员权限打开的，普通点击没有反应。重启要过 UAC。重启后，助手会卸掉再安装手机上的更新助手。手机上依次出现「继续安装」、风险确认和滑块验证。</p>
+<div class="img-row">
+  <img src="images/03-助手重装时的滑块验证码.png" alt="滑块验证码" width="360" />
+  <img src="images/04-滑块验证条.png" alt="滑块验证条" width="280" />
+</div>
+<p class="img-caption">这是助手重连时的安装校验，不是系统更新</p>
+
+<p>重连后，截图里已经能看到可降级包，左下角仍是 ColorOS V16.0：</p>
+<div class="img-row">
+  <img src="images/01-用户截图-助手列出降级包.png" alt="助手列出 ColorOS 15 降级包" width="720" />
+</div>
+<p class="img-caption">可安装包 ColorOS15.0.0，7.90G；当时系统还是 V16.0</p>
+
+<p>这一行是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">10010111_22823_PHP110_11_F_OTA_2290_all_4ft6Gw</span><br><span class="line">ColorOS15.0.0</span><br><span class="line">7.90G</span><br><span class="line">开始</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-4-安装按钮在手机上"><a href="#2-4-安装按钮在手机上" class="headerlink" title="2.4 安装按钮在手机上"></a>2.4 安装按钮在手机上</h3><p>推送完成后，手机「本地安装」页显示：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">PHP110_15.0.0.1301 | 7.90 GB</span><br><span class="line">立即安装</span><br></pre></td></tr></table></figure>
+
+<p>对应文件：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/sdcard/oplus_ota_downgrade.zip</span><br><span class="line">大小 8483776259 字节</span><br></pre></td></tr></table></figure>
+
+<p>存储里还有一份旧的 <code>PHP110_15.0.0.1301.zip</code>，那次没有选它。点「立即安装」后开始降级，过程中不能取消。</p>
+<h3 id="2-5-解锁确认页"><a href="#2-5-解锁确认页" class="headerlink" title="2.5 解锁确认页"></a>2.5 解锁确认页</h3><p>进入 Fastboot 后，黑屏写着 <code>fastboot mode</code>。执行 <code>fastboot flashing unlock</code> 后，拍下了确认页。原图是侧着拍的，文字可以直接对照。</p>
+<div class="img-row">
+  <img src="images/02-用户照片-解锁确认页-原图.jpg" alt="解锁确认页" width="420" />
+</div>
+<p class="img-caption">音量上键确认解锁；音量下键或约 5 秒不操作则取消</p>
+
+<p>当时电脑上的输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">C:\Users\20759\Desktop\app\platform-tools&gt;fastboot flashing unlock</span><br><span class="line">(bootloader) Start unlock flow</span><br><span class="line"></span><br><span class="line">OKAY [  2.418s]</span><br><span class="line">Finished. Total time: 2.419s</span><br></pre></td></tr></table></figure>
+
+<h3 id="2-6-Root-时先看错了分区"><a href="#2-6-Root-时先看错了分区" class="headerlink" title="2.6 Root 时先看错了分区"></a>2.6 Root 时先看错了分区</h3><p>解锁后，机器上同时有：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/dev/block/by-name/boot_a</span><br><span class="line">/dev/block/by-name/init_boot_a</span><br></pre></td></tr></table></figure>
+
+<p>当时先判断要修补 <code>init_boot</code>。后来用官方包和 Magisk 主页纠正了：</p>
+<ul>
+<li><code>payload.bin</code> 里有 <code>boot</code> 和 <code>vendor_boot</code>，没有 <code>init_boot</code></li>
+<li><code>boot.img</code> 是 header v4，<code>ramdisk_size=1650965</code></li>
+<li>Magisk 主页显示 <code>Ramdisk: 是</code></li>
+</ul>
+<p>所以这台 ColorOS 15 修补的是 <code>boot.img</code>，刷入的是 <code>boot_a</code>。</p>
+<p>Magisk 31.1 不会默认弹授权框。第一次给 Shell 授权前，列表右侧还是空框：</p>
+<div class="img-row">
+  <img src="images/09-授予超级用户-勾选前.png" alt="Shell 尚未勾选" width="230" />
+  <img src="images/10-超级用户-Shell已开启.png" alt="Shell 已开启" width="230" />
+</div>
+<p class="img-caption">左：勾选前 · 右：打开后。要点这一行右侧的开关，只点应用名不会生效</p>
+
+<hr>
+<h2 id="3-重做前准备"><a href="#3-重做前准备" class="headerlink" title="3. 重做前准备"></a>3. 重做前准备</h2><p>电脑是 Windows，命令在 PowerShell 里执行。先固定两个变量，后面都用它们（路径是这台电脑上的实际位置，换机器时按自己的环境替换）：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$adb</span> = <span class="string">&quot;C:\Users\20759\Desktop\app\platform-tools\adb.exe&quot;</span></span><br><span class="line"><span class="variable">$fb</span>  = <span class="string">&quot;C:\Users\20759\Desktop\app\platform-tools\fastboot.exe&quot;</span></span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>工作目录</td>
+<td><code>D:\PHP110_downgrade</code></td>
+</tr>
+<tr>
+<td>ColorOS 助手</td>
+<td><code>C:\Program Files\coloros-assist\coloros-assist.exe</code></td>
+</tr>
+<tr>
+<td>手机端更新助手</td>
+<td><code>C:\Program Files\coloros-assist\apk\OTA_113.apk</code></td>
+</tr>
+<tr>
+<td>官方降级包</td>
+<td><code>D:\PHP110_downgrade\PHP110_15.0.0.1301_downgrade.zip</code></td>
+</tr>
+<tr>
+<td>Magisk</td>
+<td><code>D:\PHP110_downgrade\root\Magisk-v31.1.apk</code></td>
+</tr>
+<tr>
+<td>解包工具</td>
+<td><code>D:\PHP110_downgrade\root\payload-dumper-go.exe</code></td>
+</tr>
+<tr>
+<td>原厂 boot</td>
+<td><code>D:\PHP110_downgrade\root\images\boot.img</code></td>
+</tr>
+<tr>
+<td>修补后的 boot</td>
+<td><code>D:\PHP110_downgrade\root\magisk_patched-31100_tNBOa.img</code></td>
+</tr>
+</tbody></table>
+<p>先核对起点：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> devices <span class="literal">-l</span></span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.product.model</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.product.device</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.build.display.id</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.build.version.ota</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.build.version.release</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.flash.locked</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.verifiedbootstate</span><br><span class="line">&amp; <span class="variable">$adb</span> shell id</span><br></pre></td></tr></table></figure>
+
+<p>通过标准：</p>
+<ul>
+<li><code>adb devices</code> 显示 <code>device</code></li>
+<li>型号是 <code>PHP110</code> &#x2F; <code>OP5927</code></li>
+<li>如果要从头降级，系统应是准备降级的那个 ColorOS 16 版本</li>
+</ul>
+<p><code>unauthorized</code> 时，先看手机，勾选始终允许，再点允许。<br>电量建议 50% 以上。这次解锁前是 97%。D 盘至少再留 20 GB。</p>
+<p>两个操作习惯：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 截图：不要用 exec-out 管道，PNG 会坏</span></span><br><span class="line">&amp; <span class="variable">$adb</span> shell screencap <span class="literal">-p</span> /sdcard/phone_screen.png</span><br><span class="line">&amp; <span class="variable">$adb</span> pull /sdcard/phone_screen.png D:\PHP110_downgrade\phone_screen.png</span><br></pre></td></tr></table></figure>
+
+<p>稍长的 Python 先写成 <code>.py</code> 再执行。PowerShell 会吃掉一行脚本里的引号。</p>
+<hr>
+<h2 id="4-官方降级到-ColorOS-15"><a href="#4-官方降级到-ColorOS-15" class="headerlink" title="4. 官方降级到 ColorOS 15"></a>4. 官方降级到 ColorOS 15</h2><p>本节完成标志：开机后 <code>ro.build.display.id</code> 变成 <code>PHP110_15.0.0.1301(CN01)</code>，此时 BL 仍是锁定。</p>
+<h3 id="4-1-安装-ColorOS-助手-1-4-42"><a href="#4-1-安装-ColorOS-助手-1-4-42" class="headerlink" title="4.1 安装 ColorOS 助手 1.4.42"></a>4.1 安装 ColorOS 助手 1.4.42</h3><p>官方页：<code>https://www.coloros.com/upgrade/rom/</code></p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">New-Item</span> <span class="literal">-ItemType</span> Directory <span class="literal">-Force</span> <span class="literal">-Path</span> D:\PHP110_downgrade | <span class="built_in">Out-Null</span></span><br><span class="line">curl.exe <span class="literal">-L</span> <span class="literal">--fail</span> <span class="literal">--retry</span> <span class="number">3</span> <span class="literal">-o</span> <span class="string">&quot;D:\PHP110_downgrade\ColorOSAssistSetupV1.4.42.exe&quot;</span> <span class="string">&quot;https://gauss-common.allawnfs.com/downgrade/26/08/31/ColorOSAssistSetupV1.4.42.exe&quot;</span></span><br><span class="line"><span class="built_in">Get-Item</span> <span class="string">&quot;D:\PHP110_downgrade\ColorOSAssistSetupV1.4.42.exe&quot;</span> | <span class="built_in">Select-Object</span> Name, Length, LastWriteTime</span><br><span class="line"><span class="built_in">Get-AuthenticodeSignature</span> <span class="string">&quot;D:\PHP110_downgrade\ColorOSAssistSetupV1.4.42.exe&quot;</span> | <span class="built_in">Format-List</span> Status, StatusMessage, SignerCertificate</span><br><span class="line"><span class="built_in">Start-Process</span> <span class="literal">-FilePath</span> <span class="string">&quot;D:\PHP110_downgrade\ColorOSAssistSetupV1.4.42.exe&quot;</span> <span class="literal">-ArgumentList</span> <span class="string">&quot;/S&quot;</span> <span class="literal">-Wait</span> <span class="literal">-PassThru</span></span><br></pre></td></tr></table></figure>
+
+<p>当时安装包大小 <code>94522384</code> 字节，签名有效，签名者是 OPPO。</p>
+<h3 id="4-2-下载并校验官方包"><a href="#4-2-下载并校验官方包" class="headerlink" title="4.2 下载并校验官方包"></a>4.2 下载并校验官方包</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">curl.exe <span class="literal">-sI</span> <span class="literal">-L</span> <span class="literal">--max-time</span> <span class="number">20</span> <span class="string">&quot;https://downgradefs.coloros.com/downgrade/25/11/21/ba8c562324c54ef2a1804b7365751a02.zip&quot;</span></span><br><span class="line">curl.exe <span class="literal">-L</span> <span class="literal">--fail</span> <span class="literal">--retry</span> <span class="number">3</span> <span class="literal">--retry-delay</span> <span class="number">3</span> <span class="literal">-o</span> <span class="string">&quot;D:\PHP110_downgrade\PHP110_15.0.0.1301_downgrade.zip&quot;</span> <span class="string">&quot;https://downgradefs.coloros.com/downgrade/25/11/21/ba8c562324c54ef2a1804b7365751a02.zip&quot;</span></span><br><span class="line"><span class="built_in">Get-Item</span> <span class="string">&quot;D:\PHP110_downgrade\PHP110_15.0.0.1301_downgrade.zip&quot;</span> | <span class="built_in">Select-Object</span> Length</span><br><span class="line"><span class="built_in">Get-FileHash</span> <span class="string">&quot;D:\PHP110_downgrade\PHP110_15.0.0.1301_downgrade.zip&quot;</span> <span class="literal">-Algorithm</span> MD5</span><br></pre></td></tr></table></figure>
+
+<p>必须同时满足：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Length = 8482480964</span><br><span class="line">MD5    = C7A84340103F23D0B58BE2912FE4ED2E</span><br></pre></td></tr></table></figure>
+
+<p>再看元数据：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python <span class="literal">-c</span> <span class="string">&quot;import zipfile; z=zipfile.ZipFile(r&#x27;D:\PHP110_downgrade\PHP110_15.0.0.1301_downgrade.zip&#x27;); print(z.read(&#x27;META-INF/com/android/metadata&#x27;).decode(&#x27;utf-8&#x27;,&#x27;replace&#x27;))&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>关键字段：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">pre-device=OP5927</span><br><span class="line">product_name=PHP110</span><br><span class="line">oplus_project_numbers=22823</span><br><span class="line">ota-id=PHP110_11.F.29_2290_202510211728</span><br><span class="line">version_name=PHP110_15.0.0.1301(CN01)</span><br><span class="line">wipe=1</span><br><span class="line">ota-downgrade=yes</span><br></pre></td></tr></table></figure>
+
+<p><code>pre-device</code> 必须是 <code>OP5927</code>。<code>wipe=1</code> 表示会清空数据。这个包由助手推送后走手机本地安装。</p>
+<h3 id="4-3-连接助手"><a href="#4-3-连接助手" class="headerlink" title="4.3 连接助手"></a>4.3 连接助手</h3><ol>
+<li>打开 USB 调试，连上电脑。</li>
+<li>打开 ColorOS 助手。弹出 UAC 时选允许。</li>
+<li>按提示在手机上安装更新助手，包名 <code>com.color.otaassistant</code>。</li>
+<li>如出现安装页，完成「继续安装」、风险确认和滑块验证。</li>
+<li>助手左侧显示已连接，设备是一加 Ace 2V。</li>
+</ol>
+<p>手机端组件被卸掉时：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> install <span class="literal">-r</span> <span class="string">&quot;C:\Program Files\coloros-assist\apk\OTA_113.apk&quot;</span></span><br><span class="line">&amp; <span class="variable">$adb</span> shell dumpsys package com.color.otaassistant | <span class="built_in">Select-String</span> versionName</span><br></pre></td></tr></table></figure>
+
+<p>当时版本是 <code>1.2.8</code>。</p>
+<h3 id="4-4-查询可降级版本"><a href="#4-4-查询可降级版本" class="headerlink" title="4.4 查询可降级版本"></a>4.4 查询可降级版本</h3><p>进入：<code>更新版本 -&gt; 降级设备</code></p>
+<p>成功时应看到 <code>ColorOS15.0.0</code>、<code>7.90G</code> 和「开始」。<br>如果仍显示「未查询到可降级的版本包」，先查：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.build.display.id</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop persist.sys.factory.sn16</span><br><span class="line">&amp; <span class="variable">$adb</span> shell pidof com.color.otaassistant</span><br><span class="line">&amp; <span class="variable">$adb</span> shell <span class="string">&quot;ping -c 1 -W 2 downgrade.coloros.com&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>日志目录：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">C:\Users\20759\AppData\Roaming\coloros-assist\logs\</span><br></pre></td></tr></table></figure>
+
+<p>失败特征是 <code>device id empty</code>、<code>SN:1</code>、<code>duid查询guid为空</code>。<br>处理：确认联网和更新助手在运行，彻底退出并重新打开助手，再查一次。这次就是重连之后列表才出现。</p>
+<h3 id="4-5-推送并在手机上安装"><a href="#4-5-推送并在手机上安装" class="headerlink" title="4.5 推送并在手机上安装"></a>4.5 推送并在手机上安装</h3><p>确认已备份后：</p>
+<ol>
+<li>在可降级包那一行点「开始」。</li>
+<li>提示备份时，已备份就选「直接降级」。</li>
+<li>保持 USB，等推送结束。</li>
+<li>到手机上看「本地安装」页，点底部蓝色「立即安装」。</li>
+</ol>
+<p>核对文件：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> shell <span class="string">&quot;ls -l /sdcard/oplus_ota_downgrade.zip /sdcard/*.ozip /sdcard/*.zip&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>点「立即安装」后不要拔线，不要强制关机。开机向导走完后，重新打开开发者选项和 USB 调试。电脑认不到手机时，拔插 USB。</p>
+<h3 id="4-6-降级后核对"><a href="#4-6-降级后核对" class="headerlink" title="4.6 降级后核对"></a>4.6 降级后核对</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> devices <span class="literal">-l</span></span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.build.display.id</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.build.version.ota</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.build.version.release</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.flash.locked</span><br></pre></td></tr></table></figure>
+
+<p>应看到：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">PHP110_15.0.0.1301(CN01)</span><br><span class="line">PHP110_11.F.29_2290_202510211728</span><br><span class="line">15</span><br><span class="line">ro.boot.flash.locked = 1</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="5-进入-Fastboot，并装好驱动"><a href="#5-进入-Fastboot，并装好驱动" class="headerlink" title="5. 进入 Fastboot，并装好驱动"></a>5. 进入 Fastboot，并装好驱动</h2><p>本节完成标志：<code>fastboot devices</code> 能列出这台手机，并且 <code>getvar product</code> 返回 <code>k6983v1_64</code>。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> devices</span><br><span class="line">&amp; <span class="variable">$adb</span> reboot bootloader</span><br><span class="line">&amp; <span class="variable">$fb</span> devices</span><br><span class="line">&amp; <span class="variable">$fb</span> getvar product</span><br><span class="line">&amp; <span class="variable">$fb</span> getvar unlocked</span><br><span class="line">&amp; <span class="variable">$fb</span> getvar secure</span><br><span class="line">&amp; <span class="variable">$fb</span> getvar current<span class="literal">-slot</span></span><br></pre></td></tr></table></figure>
+
+<p>降级后、解锁前的正常结果：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">CIMFI7W8JJQCMR5L    fastboot</span><br><span class="line">product: k6983v1_64</span><br><span class="line">unlocked: no</span><br><span class="line">secure: yes</span><br></pre></td></tr></table></figure>
+
+<p>如果 <code>fastboot devices</code> 一直没有输出，先看驱动：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-PnpDevice</span> <span class="literal">-PresentOnly</span> | <span class="built_in">Where-Object</span> &#123; <span class="variable">$_</span>.InstanceId <span class="operator">-like</span> <span class="string">&#x27;USB\VID_0E8D&amp;PID_201C*&#x27;</span> &#125; | <span class="built_in">Format-List</span> Status, <span class="class"><span class="keyword">Class</span>, <span class="title">FriendlyName</span>, <span class="title">InstanceId</span>, <span class="title">Problem</span>, <span class="title">ConfigManagerErrorCode</span></span></span><br></pre></td></tr></table></figure>
+
+<p>这次失败时的设备是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">USB\VID_0E8D&amp;PID_201C\CIMFI7W8JJQCMR5L</span><br></pre></td></tr></table></figure>
+
+<p>强行绑定 <code>oem7.inf</code> &#x2F; <code>winusb.inf</code> 都返回 <code>win32=259</code>。后来改用 Windows 更新：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">powershell <span class="literal">-ExecutionPolicy</span> Bypass <span class="operator">-File</span> D:\PHP110_downgrade\wu_driver.ps1</span><br><span class="line"><span class="built_in">Get-Content</span> D:\PHP110_downgrade\wu_driver.txt</span><br><span class="line">powershell <span class="literal">-ExecutionPolicy</span> Bypass <span class="operator">-File</span> D:\PHP110_downgrade\install_mtk_driver.ps1</span><br><span class="line"><span class="built_in">Get-Content</span> D:\PHP110_downgrade\install_mtk_driver.txt</span><br></pre></td></tr></table></figure>
+
+<p>当时装上的是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">MediaTek - Other hardware - Android ADB Interface</span><br><span class="line">usb\vid_0e8d&amp;pid_201c</span><br><span class="line">install_result=2</span><br></pre></td></tr></table></figure>
+
+<p><code>ResultCode=2</code> 表示成功。装好后再查 <code>fastboot devices</code>。<br>只是检查、还不解锁时，查完执行 <code>&amp; $fb reboot</code> 回到系统。</p>
+<hr>
+<h2 id="6-官方解锁-Bootloader"><a href="#6-官方解锁-Bootloader" class="headerlink" title="6. 官方解锁 Bootloader"></a>6. 官方解锁 Bootloader</h2><p>本节完成标志：<code>flash.locked=0</code>，<code>verifiedbootstate=orange</code>，<code>vbmeta.device_state=unlocked</code>。</p>
+<p>解锁前确认：</p>
+<ol>
+<li>系统已是 <code>PHP110_15.0.0.1301(CN01)</code></li>
+<li>开发者选项里「OEM 解锁」已打开</li>
+<li><code>fastboot devices</code> 能看到手机</li>
+<li>数据可以再清一次</li>
+</ol>
+<p>打开开关的位置：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">设置 -&gt; 关于本机 -&gt; 版本信息 -&gt; 连续点击版本号</span><br><span class="line">设置 -&gt; 开发者选项 -&gt; OEM 解锁</span><br><span class="line">设置 -&gt; 开发者选项 -&gt; USB 调试</span><br></pre></td></tr></table></figure>
+
+<p>执行：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> reboot bootloader</span><br><span class="line">&amp; <span class="variable">$fb</span> devices</span><br><span class="line">&amp; <span class="variable">$fb</span> getvar unlocked</span><br><span class="line">&amp; <span class="variable">$fb</span> flashing unlock</span><br></pre></td></tr></table></figure>
+
+<p>手机出现确认页后：</p>
+<ul>
+<li>音量上键：确认解锁</li>
+<li>音量下键，或约 5 秒不操作：取消</li>
+</ul>
+<p>电脑上应看到：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">(bootloader) Start unlock flow</span><br><span class="line">OKAY</span><br></pre></td></tr></table></figure>
+
+<p>然后：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$fb</span> getvar unlocked</span><br><span class="line">&amp; <span class="variable">$fb</span> reboot</span><br></pre></td></tr></table></figure>
+
+<p>成功时 <code>unlocked: yes</code>。重启会清空数据。设置完成后重新打开 USB 调试，再核对：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.build.display.id</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.flash.locked</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.verifiedbootstate</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.vbmeta.device_state</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.slot_suffix</span><br></pre></td></tr></table></figure>
+
+<p>应看到：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">PHP110_15.0.0.1301(CN01)</span><br><span class="line">0</span><br><span class="line">orange</span><br><span class="line">unlocked</span><br></pre></td></tr></table></figure>
+
+<p>开机后的橙色状态提示，表示 Bootloader 已解锁。</p>
+<hr>
+<h2 id="7-Root：用-Magisk-修补并刷入-boot"><a href="#7-Root：用-Magisk-修补并刷入-boot" class="headerlink" title="7. Root：用 Magisk 修补并刷入 boot"></a>7. Root：用 Magisk 修补并刷入 boot</h2><p>本节完成标志：Magisk 显示 <code>31.1 (31100)</code>，<code>adb shell su -c id</code> 返回 <code>uid=0(root)</code>。</p>
+<h3 id="7-1-先确认修补对象"><a href="#7-1-先确认修补对象" class="headerlink" title="7.1 先确认修补对象"></a>7.1 先确认修补对象</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> shell <span class="string">&quot;ls /dev/block/by-name/boot_a /dev/block/by-name/init_boot_a /dev/block/by-name/vendor_boot_a&quot;</span></span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.slot_suffix</span><br></pre></td></tr></table></figure>
+
+<p><code>init_boot_a</code> 存在，只说明有这个分区名。还要看官方包里有没有对应镜像，以及 Magisk 主页的 Ramdisk。<br>这台机器 Magisk 显示 <code>Ramdisk = 是</code>，所以修补 <code>boot.img</code>。</p>
+<h3 id="7-2-安装-Magisk-31-1"><a href="#7-2-安装-Magisk-31-1" class="headerlink" title="7.2 安装 Magisk 31.1"></a>7.2 安装 Magisk 31.1</h3><p>发布页：<code>https://github.com/topjohnwu/Magisk/releases/tag/v31.1</code><br>当时 APK 大小 <code>10679283</code> 字节。</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> install <span class="literal">-r</span> D:\PHP110_downgrade\root\Magisk<span class="literal">-v31</span>.<span class="number">1</span>.apk</span><br><span class="line">&amp; <span class="variable">$adb</span> shell am <span class="built_in">start</span> <span class="literal">-n</span> com.topjohnwu.magisk/.ui.MainActivity</span><br></pre></td></tr></table></figure>
+
+<p>主页确认 <code>31.1</code> 和 <code>Ramdisk：是</code>。只安装 App 还没有 Root。</p>
+<h3 id="7-3-从官方包取出-boot-img"><a href="#7-3-从官方包取出-boot-img" class="headerlink" title="7.3 从官方包取出 boot.img"></a>7.3 从官方包取出 boot.img</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">New-Item</span> <span class="literal">-ItemType</span> Directory <span class="literal">-Force</span> <span class="literal">-Path</span> D:\PHP110_downgrade\root\images | <span class="built_in">Out-Null</span></span><br><span class="line"><span class="built_in">Invoke-WebRequest</span> <span class="literal">-Uri</span> <span class="string">&quot;https://github.com/ssut/payload-dumper-go/releases/download/2.1.0/payload-dumper-go_2.1.0_windows_amd64.tar.gz&quot;</span> <span class="literal">-OutFile</span> D:\PHP110_downgrade\root\payload<span class="literal">-dumper-go_2</span>.<span class="number">1.0</span>_windows_amd64.tar.gz</span><br><span class="line">tar <span class="literal">-xf</span> D:\PHP110_downgrade\root\payload<span class="literal">-dumper-go_2</span>.<span class="number">1.0</span>_windows_amd64.tar.gz <span class="literal">-C</span> D:\PHP110_downgrade\root</span><br><span class="line">python D:\PHP110_downgrade\root\extract_payload.py</span><br><span class="line">D:\PHP110_downgrade\root\payload<span class="literal">-dumper-go</span>.exe <span class="literal">-l</span> D:\PHP110_downgrade\root\payload.bin</span><br><span class="line">D:\PHP110_downgrade\root\payload<span class="literal">-dumper-go</span>.exe <span class="literal">-p</span> boot,vendor_boot <span class="literal">-o</span> D:\PHP110_downgrade\root\images D:\PHP110_downgrade\root\payload.bin</span><br><span class="line"><span class="built_in">Get-ChildItem</span> D:\PHP110_downgrade\root\images | <span class="built_in">Select-Object</span> Name, Length</span><br><span class="line">python D:\PHP110_downgrade\root\inspect_boot.py D:\PHP110_downgrade\root\images\boot.img D:\PHP110_downgrade\root\images\vendor_boot.img</span><br></pre></td></tr></table></figure>
+
+<p>当时结果：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">boot (67 MB)</span><br><span class="line">vendor_boot (67 MB)</span><br><span class="line">列表里没有 init_boot</span><br><span class="line"></span><br><span class="line">boot.img</span><br><span class="line">magic ANDROID!</span><br><span class="line">ramdisk_size 1650965</span><br><span class="line">header_version 4</span><br><span class="line"></span><br><span class="line">vendor_boot.img</span><br><span class="line">magic VNDRBOOT</span><br><span class="line"></span><br><span class="line">两个文件大小都是 67108864</span><br></pre></td></tr></table></figure>
+
+<p>这台 Fastboot 不支持 <code>fastboot fetch</code>，会报 <code>Device does not support fetch command.</code><br>所以使用与当前系统同一份官方包解出的 <code>boot.img</code>。</p>
+<h3 id="7-4-在手机上修补"><a href="#7-4-在手机上修补" class="headerlink" title="7.4 在手机上修补"></a>7.4 在手机上修补</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> push D:\PHP110_downgrade\root\images\boot.img /sdcard/Download/boot.img</span><br></pre></td></tr></table></figure>
+
+<p>手机上：</p>
+<ol>
+<li>打开 Magisk，进入安装。</li>
+<li>选择「选择并修补一个文件」。</li>
+<li>从存储设备选择 <code>/sdcard/Download/boot.img</code>。</li>
+<li>等到「安装 - 完成！」。</li>
+</ol>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> shell <span class="string">&quot;ls -l /sdcard/Download/magisk_patched*.img&quot;</span></span><br><span class="line">&amp; <span class="variable">$adb</span> pull /sdcard/Download/magisk_patched<span class="literal">-31100_tNBOa</span>.img D:\PHP110_downgrade\root\magisk_patched<span class="literal">-31100_tNBOa</span>.img</span><br><span class="line">python <span class="literal">-c</span> <span class="string">&quot;import hashlib; p=r&#x27;D:\PHP110_downgrade\root\magisk_patched-31100_tNBOa.img&#x27;; s=r&#x27;D:\PHP110_downgrade\root\images\boot.img&#x27;; print(&#x27;patched&#x27;, hashlib.sha256(open(p,&#x27;rb&#x27;).read()).hexdigest()); print(&#x27;stock&#x27;, hashlib.sha256(open(s,&#x27;rb&#x27;).read()).hexdigest()); print(&#x27;same&#x27;, open(p,&#x27;rb&#x27;).read()==open(s,&#x27;rb&#x27;).read())&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>随机后缀每次可能不同，以手机上实际文件名为准。<br>修补后的文件应和原厂 <code>boot.img</code> 一样大，但内容不同。内容相同就还没修补成功，不要刷。</p>
+<p>这次哈希：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">patched b6e44cf9da68a399420d029bdb2c5429df8a5e8effb2168ed5bfbedf7302e1f4</span><br><span class="line">stock   c6d2a0c3444e39997ccca150f90cca7acd276936c30b2355915624f1437152cb</span><br></pre></td></tr></table></figure>
+
+<h3 id="7-5-刷入当前槽位"><a href="#7-5-刷入当前槽位" class="headerlink" title="7.5 刷入当前槽位"></a>7.5 刷入当前槽位</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> reboot bootloader</span><br><span class="line"><span class="built_in">Start-Sleep</span> <span class="literal">-Seconds</span> <span class="number">8</span></span><br><span class="line">&amp; <span class="variable">$fb</span> devices</span><br><span class="line">&amp; <span class="variable">$fb</span> getvar current<span class="literal">-slot</span></span><br><span class="line">&amp; <span class="variable">$fb</span> getvar unlocked</span><br><span class="line">&amp; <span class="variable">$fb</span> flash boot_a D:\PHP110_downgrade\root\magisk_patched<span class="literal">-31100_tNBOa</span>.img</span><br><span class="line">&amp; <span class="variable">$fb</span> reboot</span><br></pre></td></tr></table></figure>
+
+<p>这次是 <code>current-slot: a</code>、<code>unlocked: yes</code>。成功输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Sending &#x27;boot_a&#x27; (65536 KB)                        OKAY [  1.428s]</span><br><span class="line">Writing &#x27;boot_a&#x27;                                   OKAY [  0.172s]</span><br></pre></td></tr></table></figure>
+
+<p>如果刷的是别的槽位，分区名要跟着当前槽位改。<br>原厂镜像留着。系统起不来时，可以刷回：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$fb</span> flash boot_a D:\PHP110_downgrade\root\images\boot.img</span><br><span class="line">&amp; <span class="variable">$fb</span> reboot</span><br></pre></td></tr></table></figure>
+
+<h3 id="7-6-给-Shell-打开超级用户"><a href="#7-6-给-Shell-打开超级用户" class="headerlink" title="7.6 给 Shell 打开超级用户"></a>7.6 给 Shell 打开超级用户</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> shell su <span class="literal">-c</span> id</span><br></pre></td></tr></table></figure>
+
+<p>若提示权限拒绝，到 Magisk：</p>
+<ol>
+<li>打开底部「超级用户」</li>
+<li>点右下角加号</li>
+<li>找到 <code>Shell</code> &#x2F; <code>com.android.shell</code></li>
+<li>打开这一行右侧的开关</li>
+<li>回到电脑再测</li>
+</ol>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> shell su <span class="literal">-c</span> id</span><br><span class="line">&amp; <span class="variable">$adb</span> shell magisk <span class="literal">-v</span></span><br><span class="line">&amp; <span class="variable">$adb</span> shell magisk <span class="literal">-V</span></span><br></pre></td></tr></table></figure>
+
+<p>成功结果：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0</span><br><span class="line">31.1:MAGISK:R</span><br><span class="line">31100</span><br></pre></td></tr></table></figure>
+
+<p>以后某个 App 需要 Root，同样在超级用户页点加号，勾选那个应用。</p>
+<hr>
+<h2 id="8-故障速查"><a href="#8-故障速查" class="headerlink" title="8. 故障速查"></a>8. 故障速查</h2><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先做什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>adb devices</code> 是 <code>unauthorized</code></td>
+<td>看手机，允许 USB 调试</td>
+</tr>
+<tr>
+<td>重启后电脑认不到手机</td>
+<td>拔插一次 USB，再执行 <code>adb devices</code></td>
+</tr>
+<tr>
+<td>ColorOS 16 进 Fastboot 后电脑没设备</td>
+<td>先回到系统。这台 <code>16.0.5.1000</code> 当时进不了可用 Fastboot</td>
+</tr>
+<tr>
+<td>助手显示未查询到可降级包</td>
+<td>查日志是否 <code>device id empty</code>，然后重开助手并重新查询</td>
+</tr>
+<tr>
+<td>点助手窗口没反应</td>
+<td>助手在管理员权限下运行，重开时接受 UAC</td>
+</tr>
+<tr>
+<td>软件更新出现 C20P01</td>
+<td>那是升级包，降级完成前不要下载</td>
+</tr>
+<tr>
+<td>推送完电脑上看不到安装按钮</td>
+<td>看手机「本地安装」页底部的「立即安装」</td>
+</tr>
+<tr>
+<td><code>fastboot devices</code> 一直等待</td>
+<td>检查 <code>VID_0E8D&amp;PID_201C</code>，安装 MediaTek Android ADB Interface</td>
+</tr>
+<tr>
+<td><code>fastboot fetch</code> 失败</td>
+<td>改从官方包解 <code>boot.img</code></td>
+</tr>
+<tr>
+<td>有 <code>init_boot_a</code> 但 Magisk 显示 Ramdisk 为是</td>
+<td>修补 <code>boot.img</code>，刷当前槽位的 <code>boot</code></td>
+</tr>
+<tr>
+<td>刷完后 <code>su</code> 权限拒绝</td>
+<td>在 Magisk 超级用户页打开 Shell</td>
+</tr>
+<tr>
+<td>一行 Python 报引号错误</td>
+<td>改写成 <code>.py</code> 再运行</td>
+</tr>
+<tr>
+<td>截图 PNG 损坏</td>
+<td>先存到 <code>/sdcard</code>，再 <code>adb pull</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="9-附录"><a href="#9-附录" class="headerlink" title="9. 附录"></a>9. 附录</h2><h3 id="9-1-最后一遍验收命令"><a href="#9-1-最后一遍验收命令" class="headerlink" title="9.1 最后一遍验收命令"></a>9.1 最后一遍验收命令</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="variable">$adb</span> devices <span class="literal">-l</span></span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.build.display.id</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.build.version.ota</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.slot_suffix</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.flash.locked</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.verifiedbootstate</span><br><span class="line">&amp; <span class="variable">$adb</span> shell getprop ro.boot.vbmeta.device_state</span><br><span class="line">&amp; <span class="variable">$adb</span> shell su <span class="literal">-c</span> id</span><br><span class="line">&amp; <span class="variable">$adb</span> shell magisk <span class="literal">-v</span></span><br><span class="line">&amp; <span class="variable">$adb</span> shell magisk <span class="literal">-V</span></span><br><span class="line"><span class="built_in">Get-FileHash</span> D:\PHP110_downgrade\PHP110_15.<span class="number">0.0</span>.<span class="number">1301</span>_downgrade.zip <span class="literal">-Algorithm</span> MD5</span><br></pre></td></tr></table></figure>
+
+<p>写这篇时的结果：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">CIMFI7W8JJQCMR5L    device product:PHP110 model:PHP110 device:OP5927</span><br><span class="line">PHP110_15.0.0.1301(CN01)</span><br><span class="line">PHP110_11.F.29_2290_202510211728</span><br><span class="line">_a</span><br><span class="line">0</span><br><span class="line">orange</span><br><span class="line">unlocked</span><br><span class="line">uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0</span><br><span class="line">31.1:MAGISK:R</span><br><span class="line">31100</span><br><span class="line">C7A84340103F23D0B58BE2912FE4ED2E</span><br></pre></td></tr></table></figure>
+
+<h3 id="9-2-保持现状"><a href="#9-2-保持现状" class="headerlink" title="9.2 保持现状"></a>9.2 保持现状</h3><ul>
+<li>当前停在 <code>PHP110_15.0.0.1301(CN01)</code>，BL 已解锁，Magisk 已生效。</li>
+<li>再装更新的官方包，通常会覆盖 <code>boot</code>，Root 会消失。</li>
+<li>重新锁定 Bootloader 会清空数据。</li>
+<li>刷其他版本的 <code>boot.img</code> 前，先确认它和当前系统一致。</li>
+<li>原厂 boot、修补后的 boot、官方 zip、Magisk APK 都还在 <code>D:\PHP110_downgrade</code>。</li>
+</ul>
+<h3 id="9-3-最短重做顺序"><a href="#9-3-最短重做顺序" class="headerlink" title="9.3 最短重做顺序"></a>9.3 最短重做顺序</h3><ol>
+<li>备份，确认起点版本和 BL 锁定。</li>
+<li>安装助手，下载并校验 1301 官方包。</li>
+<li>助手列出 <code>ColorOS15.0.0 / 7.90G</code> 后点开始。</li>
+<li>手机「本地安装」页点「立即安装」。</li>
+<li>确认已降到 1301，重新打开 USB 调试。</li>
+<li>进入 Fastboot；电脑认不到就先装 MediaTek 驱动。</li>
+<li><code>fastboot flashing unlock</code>，确认页按音量上键。</li>
+<li>确认已解锁后，安装 Magisk，确认 Ramdisk 为是。</li>
+<li>解出并修补 <code>boot.img</code>，刷入当前槽位。</li>
+<li>打开 Shell 超级用户，验证 <code>uid=0(root)</code>。</li>
+</ol>
+<h3 id="9-4-图片"><a href="#9-4-图片" class="headerlink" title="9.4 图片"></a>9.4 图片</h3><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>images/01-用户截图-助手列出降级包.png</code></td>
+<td>助手截图，已列出 ColorOS 15 包</td>
+</tr>
+<tr>
+<td><code>images/02-用户照片-解锁确认页-原图.jpg</code></td>
+<td>解锁确认页</td>
+</tr>
+<tr>
+<td><code>images/03-助手重装时的滑块验证码.png</code></td>
+<td>助手重装组件时的验证码</td>
+</tr>
+<tr>
+<td><code>images/04-滑块验证条.png</code></td>
+<td>同一流程的滑条</td>
+</tr>
+<tr>
+<td><code>images/05-关于本机-ColorOS15.png</code></td>
+<td>完成后的关于本机</td>
+</tr>
+<tr>
+<td><code>images/06-关于本机-型号PHP110.png</code></td>
+<td>型号 PHP110</td>
+</tr>
+<tr>
+<td><code>images/07-版本信息-1301.png</code></td>
+<td>版本号 1301</td>
+</tr>
+<tr>
+<td><code>images/08-Magisk主页-已安装.png</code></td>
+<td>Magisk 31.1，Ramdisk 为是</td>
+</tr>
+<tr>
+<td><code>images/09-授予超级用户-勾选前.png</code></td>
+<td>Shell 尚未勾选</td>
+</tr>
+<tr>
+<td><code>images/10-超级用户-Shell已开启.png</code></td>
+<td>Shell 已打开</td>
+</tr>
+</tbody></table>
+<p>这些中间画面当时出现过，但截图后来被覆盖，正文用文字记录：</p>
+<ul>
+<li>助手最初显示「未查询到可降级的版本包」</li>
+<li>手机「本地安装」页的「立即安装」</li>
+<li>Fastboot 黑屏上的 <code>fastboot mode</code></li>
+<li>Magisk 修补完成时的「安装 - 完成！」</li>
+</ul>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          
+
+<div class="post-copyright">
+<ul>
+  <li class="post-copyright-author">
+      <strong>本文作者： </strong>Aur4r0
+  </li>
+  <li class="post-copyright-link">
+      <strong>本文链接：</strong>
+      <a href="https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/" title="一加 Ace 2V：ColorOS 16 降级、解锁、Magisk Root 复盘">https://aur4r0.github.io/2026/12/24/oneplus-ace2v-coloros16-downgrade-unlock-root/</a>
+  </li>
+  <li class="post-copyright-license">
+      <strong>版权声明： </strong>本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh" rel="noopener" target="_blank"><i class="fab fa-fw fa-creative-commons"></i>BY-NC-SA</a> 许可协议。转载请注明出处！
+  </li>
+</ul>
+</div>
+
+          <div class="post-tags">
+              <a href="/tags/%E4%B8%80%E5%8A%A0Ace2V/" rel="tag"># 一加Ace2V</a>
+              <a href="/tags/ColorOS/" rel="tag"># ColorOS</a>
+              <a href="/tags/Android/" rel="tag"># Android</a>
+              <a href="/tags/Root/" rel="tag"># Root</a>
+              <a href="/tags/Magisk/" rel="tag"># Magisk</a>
+              <a href="/tags/%E5%8E%9F%E5%88%9B/" rel="tag"># 原创</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/12/20/gcr-34-trading-nuggets/" rel="prev" title="传奇交易员 GCR 金句集：最纯粹的 34 条交易精华">
+                  <i class="fa fa-angle-left"></i> 传奇交易员 GCR 金句集：最纯粹的 34 条交易精华
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 2025 – 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">Aur4r0</span>
+  </div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">30k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">1:49</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/pisces/" rel="noopener" target="_blank">NexT.Pisces</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
