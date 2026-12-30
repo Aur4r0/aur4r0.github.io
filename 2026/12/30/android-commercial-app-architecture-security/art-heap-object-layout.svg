@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="560" viewBox="0 0 860 560" role="img" aria-label="Android 15 ARM64 ART 虚拟机堆内存与 String 对象布局示意">
+  <defs>
+    <style>
+      .f { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif; }
+      .m { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; }
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #64748b; }
+      .sec { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .cap { font-size: 11.5px; fill: #64748b; }
+      .off { font-size: 10.5px; fill: #64748b; }
+      .fld { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .fnote { font-size: 10.5px; fill: #64748b; }
+      .prose { font-size: 12.5px; fill: #334155; }
+      .code { font-size: 12.5px; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="859" height="559" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <text class="f title" x="36" y="44">Android 15 ARM64 ART：主堆内存与 String 对象布局</text>
+  <text class="f sub" x="36" y="66">主堆映射在低 4GB（&lt; 0x1_0000_0000）→ 堆内对象引用只需 4 字节压缩指针</text>
+
+  <!-- ① 虚拟地址空间 -->
+  <text class="f sec" x="45" y="104">① 主堆虚拟地址空间 <tspan class="m" style="font-size:12.5px;font-weight:400;fill:#475569">[anon:dalvik-main space]</tspan></text>
+
+  <rect x="45" y="116" width="770" height="44" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="58" y="121" width="74" height="34" rx="4" fill="#60a5fa"/>
+  <rect x="190" y="121" width="44" height="34" rx="4" fill="#60a5fa"/>
+  <rect x="300" y="121" width="116" height="34" rx="4" fill="#60a5fa"/>
+  <rect x="520" y="121" width="52" height="34" rx="4" fill="#60a5fa"/>
+  <rect x="660" y="121" width="96" height="34" rx="4" fill="#60a5fa"/>
+
+  <rect x="45" y="171" width="10" height="10" rx="2" fill="#60a5fa"/>
+  <text class="f cap" x="61" y="181">驻留页（bit63 = 1，真实占用物理 RAM）</text>
+  <rect x="336" y="171" width="10" height="10" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <text class="f cap" x="352" y="181">未触碰的页（不分配物理内存）</text>
+  <text class="f cap" x="815" y="181" text-anchor="end">虚拟 512 MB</text>
+
+  <text class="f cap" x="45" y="210">pagemap：每 4KB 虚拟页对应 8 字节页表项（uint64 小端），最高位 bit63 为 Present 驻留位</text>
+
+  <rect x="45" y="222" width="140" height="44" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+  <text class="m" x="115" y="240" text-anchor="middle" style="font-size:11px;fill:#1d4ed8">bit 63</text>
+  <text class="f" x="115" y="256" text-anchor="middle" style="font-size:11px;fill:#1d4ed8">Present</text>
+  <rect x="185" y="222" width="630" height="44" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="f" x="205" y="248" style="font-size:12px;fill:#94a3b8">bit 62 … bit 0（PFN 物理页号及其他标志位）</text>
+
+  <!-- ② String 对象头 -->
+  <text class="f sec" x="45" y="312">② java.lang.String 对象头（Android 8+，小端，32 位压缩指针）</text>
+
+  <!-- +0x00 klass_ -->
+  <rect x="45" y="328" width="120" height="66" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="m off" x="57" y="346">+0x00</text>
+  <text class="m fld" x="57" y="366">klass_</text>
+  <text class="f fnote" x="57" y="384">压缩指针 → String 类</text>
+
+  <!-- +0x04 monitor_ -->
+  <rect x="165" y="328" width="120" height="66" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="m off" x="177" y="346">+0x04</text>
+  <text class="m fld" x="177" y="366">monitor_</text>
+  <text class="f fnote" x="177" y="384">锁 / GC 状态字</text>
+
+  <!-- +0x08 count_ -->
+  <rect x="285" y="328" width="120" height="66" fill="#eff6ff" stroke="#60a5fa"/>
+  <text class="m off" x="293" y="346">+0x08</text>
+  <text class="m fld" x="293" y="366" style="fill:#1d4ed8">count_</text>
+  <text class="m" x="293" y="384" style="font-size:10px;fill:#1d4ed8">(len &lt;&lt; 1) | flag</text>
+
+  <!-- +0x0C hash_code_ -->
+  <rect x="405" y="328" width="120" height="66" fill="#ffffff" stroke="#e2e8f0"/>
+  <text class="m off" x="417" y="346">+0x0C</text>
+  <text class="m fld" x="417" y="366">hash_code_</text>
+  <text class="f fnote" x="417" y="384">缓存的哈希值</text>
+
+  <!-- +0x10 字符内容 -->
+  <rect x="525" y="328" width="290" height="66" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text class="m off" x="537" y="346">+0x10</text>
+  <text class="f fld" x="537" y="366">字符内容</text>
+  <text class="f fnote" x="537" y="384">Latin-1：1B/字符 · UTF-16：2B/字符</text>
+
+  <!-- count_ 解码示例 -->
+  <rect x="45" y="412" width="770" height="98" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+
+  <text class="m code" x="61" y="438">count_ = (length &lt;&lt; 1) | flag</text>
+  <text class="f prose" x="300" y="438">// 最低 1 bit 是编码标志，真实长度右移 1 位还原</text>
+
+  <text class="f prose" x="61" y="464">16 字节纯 ASCII 字符串 →</text>
+  <text class="m code" x="240" y="464" style="fill:#1d4ed8">count_ = (16 &lt;&lt; 1) | 0 = 0x20</text>
+  <text class="f prose" x="470" y="464">（32），而不是 0x10</text>
+
+  <text class="f prose" x="61" y="490">bit0 == 0 → Latin-1 单字节存储</text>
+  <text class="f prose" x="420" y="490">bit0 == 1 → UTF-16 双字节存储</text>
+
+  <text class="f cap" x="45" y="536">注：并发拷贝 GC 会在后台搬移存活对象并自动更新引用，因此不要依赖写死的对象绝对地址。</text>
+</svg>

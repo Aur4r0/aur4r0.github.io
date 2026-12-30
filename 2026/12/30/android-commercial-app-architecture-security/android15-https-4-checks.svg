@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" role="img" aria-label="Android 15 与 WebView 场景下 HTTPS 握手的四道校验关卡">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .f { font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif; }
+      .title { font-size: 19px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 12.5px; fill: #64748b; }
+      .gate { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+      .gnum { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .gname { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .body { font-size: 12px; fill: #334155; }
+      .fail { font-size: 11px; fill: #b91c1c; }
+      .ok { font-size: 14px; font-weight: 700; fill: #047857; }
+      .note { font-size: 11.5px; fill: #64748b; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="859" height="399" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <text class="f title" x="36" y="44">Android 15 + WebView：一次 HTTPS 握手的 4 道校验关卡</text>
+  <text class="f sub" x="36" y="66">任何一关不过，握手都会以「证书不受信任」「-202」或「-213」告终</text>
+
+  <!-- 关卡 1 -->
+  <g>
+    <rect class="gate" x="45" y="92" width="176" height="152" rx="10"/>
+    <circle cx="71" cy="118" r="13" fill="#2563eb"/>
+    <text class="f gnum" x="71" y="123" text-anchor="middle">1</text>
+    <text class="f gname" x="92" y="123">信任源</text>
+    <line x1="59" y1="140" x2="207" y2="140" stroke="#e2e8f0"/>
+    <text class="f body" x="59" y="164">Android 7+ 默认只信</text>
+    <text class="f body" x="59" y="186">System CA，忽略</text>
+    <text class="f body" x="59" y="208">用户手动装的 User CA</text>
+    <rect x="59" y="216" width="112" height="22" rx="6" fill="#fee2e2"/>
+    <text class="f fail" x="115" y="231" text-anchor="middle">用户证书不生效</text>
+  </g>
+
+  <!-- 箭头 -->
+  <line x1="225" y1="168" x2="238" y2="168" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a2)"/>
+
+  <!-- 关卡 2 -->
+  <g>
+    <rect class="gate" x="243" y="92" width="176" height="152" rx="10"/>
+    <circle cx="269" cy="118" r="13" fill="#0d9488"/>
+    <text class="f gnum" x="269" y="123" text-anchor="middle">2</text>
+    <text class="f gname" x="290" y="123">证书目录</text>
+    <line x1="257" y1="140" x2="405" y2="140" stroke="#e2e8f0"/>
+    <text class="f body" x="257" y="164">根证书路径已迁至</text>
+    <text class="f body m" x="257" y="186">/apex/com.android.</text>
+    <text class="f body m" x="257" y="208">conscrypt/cacerts</text>
+    <rect x="257" y="216" width="128" height="22" rx="6" fill="#fee2e2"/>
+    <text class="f fail" x="321" y="231" text-anchor="middle">-202 证书不受信任</text>
+  </g>
+
+  <line x1="423" y1="168" x2="436" y2="168" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a2)"/>
+
+  <!-- 关卡 3 -->
+  <g>
+    <rect class="gate" x="441" y="92" width="176" height="152" rx="10"/>
+    <circle cx="467" cy="118" r="13" fill="#7c3aed"/>
+    <text class="f gnum" x="467" y="123" text-anchor="middle">3</text>
+    <text class="f gname" x="488" y="123">命名空间</text>
+    <line x1="455" y1="140" x2="603" y2="140" stroke="#e2e8f0"/>
+    <text class="f body" x="455" y="164">App 均由 zygote /</text>
+    <text class="f body m" x="455" y="186">webview_zygote fork</text>
+    <text class="f body" x="455" y="208">须挂进对应 Mount NS</text>
+    <rect x="455" y="216" width="112" height="22" rx="6" fill="#fee2e2"/>
+    <text class="f fail" x="511" y="231" text-anchor="middle">已运行进程不可见</text>
+  </g>
+
+  <line x1="621" y1="168" x2="634" y2="168" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a2)"/>
+
+  <!-- 关卡 4 -->
+  <g>
+    <rect class="gate" x="639" y="92" width="176" height="152" rx="10"/>
+    <circle cx="665" cy="118" r="13" fill="#b45309"/>
+    <text class="f gnum" x="665" y="123" text-anchor="middle">4</text>
+    <text class="f gname" x="686" y="123">有效期</text>
+    <line x1="653" y1="140" x2="801" y2="140" stroke="#e2e8f0"/>
+    <text class="f body" x="653" y="164">公网叶证书 ≤ 200 天</text>
+    <text class="f body" x="653" y="186">WebView 会把测试根</text>
+    <text class="f body" x="653" y="208">按公网根 CA 严格校验</text>
+    <rect x="653" y="216" width="112" height="22" rx="6" fill="#fee2e2"/>
+    <text class="f fail" x="709" y="231" text-anchor="middle">-213 有效期过长</text>
+  </g>
+
+  <!-- 汇合到成功条 -->
+  <path d="M 727 244 L 727 272 L 430 272 L 430 296" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a2)"/>
+
+  <rect x="45" y="300" width="770" height="46" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text class="f ok" x="430" y="329" text-anchor="middle">四关全过 → TLS 握手成功，明文可见</text>
+
+  <text class="f note" x="45" y="372">注：重签根 CA 绕不过 200 天上限 —— 浏览器校验的是服务器叶证书的有效期，而非根证书。</text>
+</svg>
