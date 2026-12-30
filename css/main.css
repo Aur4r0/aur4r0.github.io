@@ -1405,7 +1405,7 @@ pre code {
     vertical-align: middle;
   }
   .links-of-author a::before {
-    background: #ff2ae4;
+    background: #1d8e8f;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -2986,6 +2986,7 @@ header.header {
    2. 放大字号、行高与字距，段落之间留白
    3. 列表（语录条目）之间留出呼吸感，序号弱化不抢正文
    4. 小标题、引用块适当留白
+   5. 语录注解（.quote-note）：金句后的「注」用小字 + 细竖线弱化，不抢正文
    =============================================================== */
 /* ---------- 正文基础 ---------- */
 .post-body {
@@ -3114,6 +3115,35 @@ header.header {
 }
 .post-body blockquote p {
   margin: 0.3em 0;
+}
+/* ---------- 语录注解：金句后的「注」 ---------- */
+/* 正文里用 <div class="quote-note"> 包住注解，小字 + 细竖线弱化，和正文、引用块区分开
+   注意：不能叫 .note，会和 NexT 主题自带的 note 区块样式冲突 */
+.post-body .quote-note {
+  margin: 0.45em 0 0.15em;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: 2px solid rgba(128,128,128,0.32);
+  color: #8a8a8a;
+  font-size: 0.9em;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+}
+.post-body .quote-note strong {
+  font-weight: 600;
+}
+.post-body .quote-note a {
+  color: #8a8a8a;
+  border-bottom-color: rgba(128,128,128,0.4);
+}
+/* ---------- 待学 / 待办清单：勾选框列表去掉多余的圆点 ---------- */
+.post-body ul:has(input[type='checkbox']) {
+  list-style: none;
+  padding-left: 0.5em;
+}
+.post-body ul:has(input[type='checkbox']) input {
+  margin-right: 0.45em;
+  vertical-align: middle;
+  margin-top: -0.15em;
 }
 /* ---------- 表格：技术笔记的对比 / 排错表 ---------- */
 /* 表头不折行、单元格顶对齐，行高比正文略紧，避免长文本把表格拉成巨幅 */
